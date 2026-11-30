@@ -562,6 +562,9 @@
       this.isMobileMenuOpen = typeof open === 'boolean' ? open : !this.isMobileMenuOpen;
       const nav = document.getElementById('ccMobileNav');
       if (nav) nav.style.display = this.isMobileMenuOpen ? 'block' : 'none';
+      if (typeof document !== 'undefined' && document.body) {
+        document.body.style.overflow = this.isMobileMenuOpen ? 'hidden' : '';
+      }
     }
 
     toggleSearch(open) {
@@ -756,21 +759,34 @@
             </div>
           </div>
 
-          <div id="ccMobileNav" style="display:none; background:#fff; border-top:1px solid #e5e5e5; padding:16px 24px;">
-            <ul style="list-style:none; display:flex; flex-direction:column; gap:16px;">
+          <div id="ccMobileNav" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid #e5e5e5;">
+              <span style="font-family:var(--font-heading); font-weight:800; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.08em; color:#171717;">CROSS COUNTRY® MENU</span>
+              <button onclick="window.app.toggleMobileMenu(false)" style="font-size:1.8rem; line-height:1; color:#171717; padding:4px 8px;" aria-label="Close menu">&times;</button>
+            </div>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
               <li><a href="#/" onclick="window.app.toggleMobileMenu(false)" style="font-weight:700; text-transform:uppercase;">Home</a></li>
-              <li><a href="#/products" onclick="window.app.toggleMobileMenu(false)" style="font-weight:700; text-transform:uppercase;">All Products</a></li>
-              <li><a href="#/category/jeans" onclick="window.app.toggleMobileMenu(false)">Jeans Pants</a></li>
+              <li><a href="#/products" onclick="window.app.toggleMobileMenu(false)" style="font-weight:700; text-transform:uppercase;">All Products (${store.getActiveProducts().length})</a></li>
+              <li style="font-size:0.72rem; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.08em; padding-top:8px;">Collections</li>
+              <li><a href="#/category/jeans" onclick="window.app.toggleMobileMenu(false)">Jeans Pants (Wide &amp; Straight)</a></li>
               <li><a href="#/category/cargo-pants" onclick="window.app.toggleMobileMenu(false)">Cargo Pants</a></li>
-              <li><a href="#/category/linen-pants" onclick="window.app.toggleMobileMenu(false)">Linen Pants</a></li>
-              <li><a href="#/category/cotton-pants" onclick="window.app.toggleMobileMenu(false)">Cotton Pants</a></li>
+              <li><a href="#/category/linen-pants" onclick="window.app.toggleMobileMenu(false)">Old Money Linen Pants</a></li>
+              <li><a href="#/category/cotton-pants" onclick="window.app.toggleMobileMenu(false)">Cotton Pants &amp; Chinos</a></li>
               <li><a href="#/category/shorts" onclick="window.app.toggleMobileMenu(false)">Shorts</a></li>
               <li><a href="#/category/track-pants" onclick="window.app.toggleMobileMenu(false)">Track Pants</a></li>
-              <li><a href="#/wholesale" onclick="window.app.toggleMobileMenu(false)" style="font-weight:700; text-transform:uppercase;">Wholesale Info</a></li>
-              <li><a href="#/about" onclick="window.app.toggleMobileMenu(false)" style="font-weight:700; text-transform:uppercase;">About Us</a></li>
-              <li><a href="#/contact" onclick="window.app.toggleMobileMenu(false)" style="font-weight:700; text-transform:uppercase;">Contact</a></li>
-              <li><a href="#/admin" onclick="window.app.toggleMobileMenu(false)" style="font-weight:700; text-transform:uppercase; color:#777;">Admin Panel</a></li>
+              <li style="font-size:0.72rem; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.08em; padding-top:8px;">Wholesale &amp; Company</li>
+              <li><a href="#/wholesale" onclick="window.app.toggleMobileMenu(false)">Wholesale Information &amp; MOQ</a></li>
+              <li><a href="#/about" onclick="window.app.toggleMobileMenu(false)">About Us</a></li>
+              <li><a href="#/contact" onclick="window.app.toggleMobileMenu(false)">Contact Distribution Desk</a></li>
+              <li><a href="#/privacy" onclick="window.app.toggleMobileMenu(false)">Privacy &amp; Terms</a></li>
+              <li><a href="#/admin" onclick="window.app.toggleMobileMenu(false)" style="color:#777;">Admin Management Portal</a></li>
             </ul>
+            <div style="margin-top:24px; padding-top:16px; border-top:1px solid #e5e5e5;">
+              <a href="https://wa.me/918590853704?text=Hello%20Cross%20Country%20Team%2C%20I%20am%20enquiring%20about%20wholesale%20dealership." target="_blank" class="cc-btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:0.8rem; background:#25D366; border-color:#25D366; color:#fff;" onclick="window.app.toggleMobileMenu(false)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c.969.541 1.807.828 2.806.828 3.182 0 5.768-2.587 5.768-5.767 0-3.18-2.586-5.766-5.768-5.766zm3.385 8.163c-.144.405-.837.774-1.17.825-.311.048-.71.077-2.072-.486-1.635-.678-2.686-2.348-2.768-2.457-.082-.109-.661-.88-.661-1.677 0-.797.419-1.189.569-1.352.15-.163.328-.204.437-.204.109 0 .219.001.315.006.101.005.236-.039.369.28.144.348.492 1.2.535 1.288.043.088.072.191.014.307-.058.116-.087.189-.174.29-.087.101-.183.226-.262.304-.087.086-.177.179-.076.353.101.174.45 1.054 1.34 1.848.71.633 1.309.829 1.493.916.184.087.291.073.399-.051.109-.124.465-.541.589-.726.124-.185.247-.154.415-.093.167.062 1.062.5 1.244.591.182.091.304.135.348.212.044.077.044.448-.1 1.025z"/></svg>
+                <span>WhatsApp Wholesale Hotline</span>
+              </a>
+            </div>
           </div>
         </header>
       `;
