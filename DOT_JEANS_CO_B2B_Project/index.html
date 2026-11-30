@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -80,7 +80,7 @@
             Categories <span class="dropdown-caret">&#9662;</span>
           </a>
           <div class="dropdown-menu">
-            <a href="#categories" class="dropdown-item" onclick="CategoryFilter.select('wide-leg')">Wide Leg</a>
+            <a href="javascript:void(0)" class="dropdown-item" onclick="WideLegCardModal.open()">Wide Leg</a>
             <a href="#categories" class="dropdown-item" onclick="CategoryFilter.select('straight-fit')">Straight Fit</a>
             <a href="#categories" class="dropdown-item" onclick="CategoryFilter.select('tracks')">Tracks</a>
             <a href="#categories" class="dropdown-item" onclick="CategoryFilter.select('shorts')">Shorts</a>
@@ -88,7 +88,7 @@
           </div>
         </li>
         <li class="nav-item">
-          <a href="#future-product" class="nav-link">Future Product <span
+          <a href="javascript:void(0)" onclick="WideLegCardModal.open()" class="nav-link">Future Product <span
               style="font-size: 0.65rem; background: #111; color: #fff; padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-left: 2px;">NEW</span></a>
         </li>
         <li class="nav-item">
@@ -299,140 +299,6 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-     CROSS COUNTRY - FUTURE PRODUCT (WIDE LEG B2B COLLECTION)
-     Heading: Future Product
-     CROSS COUNTRY | WIDE LEG | SIZE: 28 TO 34 | 1 SET (6 PCS)
-     COLOURS: MULTIPLE COLOURS AVAILABLE | B2B & Wholesale
-     ========================================================================== -->
-    <section class="future-product-section" id="future-product">
-      <div class="future-product-container">
-        <div class="future-product-header">
-          <div class="future-product-tag-wrap">
-            <span class="future-product-tag-dot"></span>
-            <span>New Arrival • B2B Exclusive</span>
-          </div>
-          <h2 class="future-product-heading">Future Product</h2>
-
-        </div>
-
-        <!-- Future Product Cards Grid -->
-        <div class="future-product-cards-grid">
-
-          <!-- Single Flagship Card: CROSS COUNTRY WIDE LEG -->
-          <div class="single-card-box" id="futureCard1" data-code="WIDE">
-            <div class="single-card-media"
-              onclick="WideLegGallery.open(0)">
-              <!-- Top Badges -->
-              <div class="media-badges-group">
-                <span class="media-badge-pill">New Arrival</span>
-                <span class="media-badge-pill badge-wholesale">Wholesale Only</span>
-              </div>
-
-              <!-- Floating Favorite Heart Button -->
-              <button type="button" class="card-fav-btn" aria-label="Add Wide Leg to Favorites"
-                onclick="event.stopPropagation(); FavoriteModule.toggle(this, 'CROSS COUNTRY Wide Leg Denim (CODE: WIDE)', 'WIDE')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                  </path>
-                </svg>
-              </button>
-
-              <!-- Card Image (Click opens full gallery) -->
-              <img src="assets/images/wide-leg-photo-1.jpg" alt="CROSS COUNTRY Wide Leg Denim — Future Product"
-                class="single-card-img" onerror="this.src='assets/images/category-wide-leg.jpg'">
-            </div>
-
-            <div class="single-card-body">
-              <div class="single-card-overline">
-                <span class="overline-text">CROSS COUNTRY</span>
-                <span class="overline-rule"></span>
-                <span class="product-code-badge">CODE: WIDE</span>
-              </div>
-
-              <h3 class="single-card-title">Wide Leg</h3>
-
-              <!-- B2B Wholesale Specifications (No single-piece color or size picking) -->
-              <div class="single-card-specs-full">
-                <div class="spec-row-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 3h12v4l-1 14h-4l-1-10-1 10H7L6 7V3z"/>
-                    <path d="M6 7h12"/>
-                    <path d="M10 7v3"/>
-                    <path d="M14 7v3"/>
-                  </svg>
-                  <span>Pack: <strong>1 Set (6 Pcs)</strong></span>
-                </div>
-                <div class="spec-row-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 12h20M7 8v8M12 9v6M17 8v8"/>
-                    <rect x="2" y="6" width="20" height="12" rx="2"/>
-                  </svg>
-                  <span>Sizes: <strong>28 to 34 (Assorted Set)</strong></span>
-                </div>
-                <div class="spec-row-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2C6.5 2 2 6.5 2 12c0 2.2 0.8 4.2 2.2 5.8 1.4 1.6 3.3 2.2 5.3 2.2 1.4 0 2.5-1.1 2.5-2.5 0-0.7-0.3-1.3-0.7-1.8-0.5-0.5-0.8-1.2-0.8-2 0-1.7 1.3-3 3-3h1.5c4.1 0 7.5-3.4 7.5-7.5C22 5.4 17.5 2 12 2z" />
-                    <circle cx="7.5" cy="8.5" r="1.2" fill="currentColor" />
-                    <circle cx="12" cy="6.5" r="1.2" fill="currentColor" />
-                    <circle cx="16.5" cy="8.5" r="1.2" fill="currentColor" />
-                  </svg>
-                  <span>Colours: <strong>Multiple Colours Available</strong></span>
-                </div>
-              </div>
-
-              <!-- Button to Open Full Photos Gallery (8 Photos) -->
-              <button type="button" class="card-view-photos-btn" onclick="WideLegGallery.open(0)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                  <circle cx="8.5" cy="8.5" r="1.5"/>
-                  <polyline points="21 15 16 10 5 21"/>
-                </svg>
-                <span>View Full Photos (8 Photos) &rarr;</span>
-              </button>
-
-              <!-- Action Buttons: WhatsApp Enquiry + Favorite + Add to Bag -->
-              <div class="single-card-actions">
-                <button type="button" class="single-card-wa-btn"
-                  onclick="WideLegGallery.sendWhatsApp()">
-                  <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c.969.541 1.807.828 2.806.828 3.182 0 5.768-2.587 5.768-5.767 0-3.18-2.586-5.766-5.768-5.766zm3.385 8.163c-.144.405-.837.774-1.17.825-.311.048-.71.077-2.072-.486-1.635-.678-2.686-2.348-2.768-2.457-.082-.109-.661-.88-.661-1.677 0-.797.419-1.189.569-1.352.15-.163.328-.204.437-.204.109 0 .219.001.315.006.101.005.236-.039.369.28.144.348.492 1.2.535 1.288.043.088.072.191.014.307-.058.116-.087.189-.174.29-.087.101-.183.226-.262.304-.087.086-.177.179-.076.353.101.174.45 1.054 1.34 1.848.71.633 1.309.829 1.493.916.184.087.291.073.399-.051.109-.124.465-.541.589-.726.124-.185.247-.154.415-.093.167.062 1.062.5 1.244.591.182.091.304.135.348.212.044.077.044.448-.1 1.025z" />
-                  </svg>
-                  <span>WhatsApp Enquiry</span>
-                  <span class="btn-arrow-icon">&rarr;</span>
-                </button>
-
-                <div class="card-secondary-row">
-                  <button type="button" class="card-inline-fav-btn"
-                    onclick="FavoriteModule.toggle(this, 'CROSS COUNTRY Wide Leg Denim (CODE: WIDE)', 'WIDE')">
-                    <svg class="heart-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2">
-                      <path
-                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                      </path>
-                    </svg>
-                    <span class="fav-text">Favorite</span>
-                  </button>
-
-                  <button type="button" class="card-add-bag-btn" onclick="WideLegGallery.addToBag()">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                      <line x1="3" y1="6" x2="21" y2="6" />
-                      <path d="M16 10a4 4 0 0 1-8 0" />
-                    </svg>
-                    <span>Add to Bag</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- Floating WhatsApp Action -->
@@ -495,6 +361,134 @@
         <p>Brand: Cross Country | Fit: Old Money | Sizes: 30 to 36</p>
       </div>
     </footer>
+  </div>
+
+  <!-- ==========================================================================
+       WIDE LEG CARD MODAL (FUTURE PRODUCT POPUP)
+       Opened ONLY when clicking 'Wide Leg' pant in the Category section
+       ========================================================================== -->
+  <div class="wideleg-card-modal-backdrop" id="wideLegCardModal" aria-hidden="true" role="dialog" aria-modal="true" onclick="if(event.target === this) WideLegCardModal.close()">
+    <div class="wideleg-card-modal-container">
+      <button type="button" class="wideleg-card-modal-close" onclick="WideLegCardModal.close()" aria-label="Close">&times;</button>
+
+      <!-- Modal Header -->
+      <div class="wideleg-card-modal-header">
+        <div class="future-product-tag-wrap" style="display: inline-flex; margin-bottom: 6px;">
+          <span class="future-product-tag-dot"></span>
+          <span>New Arrival • B2B Exclusive</span>
+        </div>
+        <h2 class="future-product-heading" style="font-size: 1.85rem; margin: 4px 0 0; font-family: var(--font-heading); font-weight: 800;">Future Product</h2>
+      </div>
+
+      <!-- Single Flagship Card: CROSS COUNTRY WIDE LEG -->
+      <div class="single-card-box" id="futureCard1" data-code="WIDE">
+        <div class="single-card-media" onclick="WideLegGallery.open(0)">
+          <!-- Top Badges -->
+          <div class="media-badges-group">
+            <span class="media-badge-pill">New Arrival</span>
+            <span class="media-badge-pill badge-wholesale">Wholesale Only</span>
+          </div>
+
+          <!-- Floating Favorite Heart Button -->
+          <button type="button" class="card-fav-btn" aria-label="Add Wide Leg to Favorites"
+            onclick="event.stopPropagation(); FavoriteModule.toggle(this, 'CROSS COUNTRY Wide Leg Denim (CODE: WIDE)', 'WIDE')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+              </path>
+            </svg>
+          </button>
+
+          <!-- Card Image (Click opens full gallery) -->
+          <img src="assets/images/wide-leg-photo-1.jpg" alt="CROSS COUNTRY Wide Leg Denim — Future Product"
+            class="single-card-img" onerror="this.src='assets/images/category-wide-leg.jpg'">
+        </div>
+
+        <div class="single-card-body">
+          <div class="single-card-overline">
+            <span class="overline-text">CROSS COUNTRY</span>
+            <span class="overline-rule"></span>
+            <span class="product-code-badge">CODE: WIDE</span>
+          </div>
+
+          <h3 class="single-card-title">Wide Leg</h3>
+
+          <!-- B2B Wholesale Specifications (No single-piece color or size picking) -->
+          <div class="single-card-specs-full">
+            <div class="spec-row-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h12v4l-1 14h-4l-1-10-1 10H7L6 7V3z"/>
+                <path d="M6 7h12"/>
+                <path d="M10 7v3"/>
+                <path d="M14 7v3"/>
+              </svg>
+              <span>Pack: <strong>1 Set (6 Pcs)</strong></span>
+            </div>
+            <div class="spec-row-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20M7 8v8M12 9v6M17 8v8"/>
+                <rect x="2" y="6" width="20" height="12" rx="2"/>
+              </svg>
+              <span>Sizes: <strong>28 to 34 (Assorted Set)</strong></span>
+            </div>
+            <div class="spec-row-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C6.5 2 2 6.5 2 12c0 2.2 0.8 4.2 2.2 5.8 1.4 1.6 3.3 2.2 5.3 2.2 1.4 0 2.5-1.1 2.5-2.5 0-0.7-0.3-1.3-0.7-1.8-0.5-0.5-0.8-1.2-0.8-2 0-1.7 1.3-3 3-3h1.5c4.1 0 7.5-3.4 7.5-7.5C22 5.4 17.5 2 12 2z" />
+                <circle cx="7.5" cy="8.5" r="1.2" fill="currentColor" />
+                <circle cx="12" cy="6.5" r="1.2" fill="currentColor" />
+                <circle cx="16.5" cy="8.5" r="1.2" fill="currentColor" />
+              </svg>
+              <span>Colours: <strong>Multiple Colours Available</strong></span>
+            </div>
+          </div>
+
+          <!-- Button to Open Full Photos Gallery (8 Photos) -->
+          <button type="button" class="card-view-photos-btn" onclick="WideLegGallery.open(0)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>View Full Photos (8 Photos) &rarr;</span>
+          </button>
+
+          <!-- Action Buttons: WhatsApp Enquiry + Favorite + Add to Bag -->
+          <div class="single-card-actions">
+            <button type="button" class="single-card-wa-btn"
+              onclick="WideLegGallery.sendWhatsApp()">
+              <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c.969.541 1.807.828 2.806.828 3.182 0 5.768-2.587 5.768-5.767 0-3.18-2.586-5.766-5.768-5.766zm3.385 8.163c-.144.405-.837.774-1.17.825-.311.048-.71.077-2.072-.486-1.635-.678-2.686-2.348-2.768-2.457-.082-.109-.661-.88-.661-1.677 0-.797.419-1.189.569-1.352.15-.163.328-.204.437-.204.109 0 .219.001.315.006.101.005.236-.039.369.28.144.348.492 1.2.535 1.288.043.088.072.191.014.307-.058.116-.087.189-.174.29-.087.101-.183.226-.262.304-.087.086-.177.179-.076.353.101.174.45 1.054 1.34 1.848.71.633 1.309.829 1.493.916.184.087.291.073.399-.051.109-.124.465-.541.589-.726.124-.185.247-.154.415-.093.167.062 1.062.5 1.244.591.182.091.304.135.348.212.044.077.044.448-.1 1.025z" />
+              </svg>
+              <span>WhatsApp Enquiry</span>
+              <span class="btn-arrow-icon">&rarr;</span>
+            </button>
+
+            <div class="card-secondary-row">
+              <button type="button" class="card-inline-fav-btn"
+                onclick="FavoriteModule.toggle(this, 'CROSS COUNTRY Wide Leg Denim (CODE: WIDE)', 'WIDE')">
+                <svg class="heart-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                  </path>
+                </svg>
+                <span class="fav-text">Favorite</span>
+              </button>
+
+              <button type="button" class="card-add-bag-btn" onclick="WideLegGallery.addToBag()">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <span>Add to Bag</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ==========================================================================

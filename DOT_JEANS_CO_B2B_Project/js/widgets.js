@@ -407,14 +407,14 @@ const CategoryFilter = {
       }
     });
 
-    // If Wide Leg is selected, open the Full Photos Gallery!
+    // If Wide Leg is selected, open the Wide Leg Card Modal!
     if (category === "wide-leg") {
-      WideLegGallery.open(0);
+      WideLegCardModal.open();
       return;
     }
 
     // Smooth scroll down to the product catalog
-    const shopEl = document.getElementById("shop") || document.getElementById("future-product");
+    const shopEl = document.getElementById("shop") || document.getElementById("featured");
     if (shopEl) {
       shopEl.scrollIntoView({ behavior: "smooth" });
     }
@@ -849,7 +849,10 @@ const WideLegGallery = {
     if (!modal) return;
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    const cardModal = document.getElementById('wideLegCardModal');
+    if (!cardModal || !cardModal.classList.contains('active')) {
+      document.body.style.overflow = '';
+    }
   },
 
   goTo(idx) {
@@ -950,10 +953,46 @@ const WideLegGallery = {
 
 window.WideLegGallery = WideLegGallery;
 
-// Close gallery on Escape key or backdrop click
+/**
+ * ==========================================================================
+ * WIDE LEG CARD MODAL CONTROLLER
+ * Opens the flagship Wide Leg product card when Wide Leg category is clicked
+ * ==========================================================================
+ */
+const WideLegCardModal = {
+  open() {
+    const modal = document.getElementById('wideLegCardModal');
+    if (!modal) return;
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  },
+
+  close() {
+    const modal = document.getElementById('wideLegCardModal');
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    const galleryModal = document.getElementById('wideLegGalleryModal');
+    if (!galleryModal || !galleryModal.classList.contains('active')) {
+      document.body.style.overflow = '';
+    }
+  }
+};
+
+window.WideLegCardModal = WideLegCardModal;
+
+// Close modals on Escape key
 if (typeof document !== "undefined") {
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") WideLegGallery.close();
+    if (e.key === "Escape") {
+      const galleryModal = document.getElementById("wideLegGalleryModal");
+      if (galleryModal && galleryModal.classList.contains("active")) {
+        WideLegGallery.close();
+      } else {
+        WideLegCardModal.close();
+      }
+    }
   });
 }
 
