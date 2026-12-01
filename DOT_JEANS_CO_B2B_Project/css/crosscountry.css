@@ -132,18 +132,9 @@ img {
 }
 
 .cc-logo-img {
-  height: 42px;
+  height: 46px;
   width: auto;
   object-fit: contain;
-}
-
-.cc-logo-text {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--cc-charcoal);
 }
 
 .cc-nav-menu {
@@ -1377,11 +1368,7 @@ img {
     height: 62px;
   }
   .cc-logo-img {
-    height: 32px;
-  }
-  .cc-logo-text {
-    font-size: 0.95rem;
-    letter-spacing: 0.08em;
+    height: 36px;
   }
   .cc-nav-menu {
     display: none;

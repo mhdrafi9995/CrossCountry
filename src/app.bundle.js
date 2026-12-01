@@ -632,7 +632,6 @@
           <div class="cc-container cc-header-inner">
             <a href="#/" class="cc-logo-link" aria-label="CROSS COUNTRY Home">
               <img src="assets/images/logo.png" alt="CROSS COUNTRY®" class="cc-logo-img" onerror="this.onerror=null; this.src='DOT_JEANS_CO_B2B_Project/assets/images/logo.png';">
-              <span class="cc-logo-text">CROSS COUNTRY®</span>
             </a>
 
             <nav>
@@ -724,7 +723,6 @@
               <div>
                 <a href="#/" class="cc-logo-link">
                   <img src="assets/images/logo.png" alt="CROSS COUNTRY®" class="cc-logo-img" style="filter:grayscale(100%); opacity:0.85;" onerror="this.onerror=null; this.src='DOT_JEANS_CO_B2B_Project/assets/images/logo.png';">
-                  <span class="cc-logo-text">CROSS COUNTRY®</span>
                 </a>
                 <p class="cc-footer-desc">
                   CROSS COUNTRY® — International Men's Clothing Wholesale &amp; Distribution. Supplying premium denim, linen trousers, utility cargos, and modern sportswear to multi-brand retail stores and fashion dealers across India.
