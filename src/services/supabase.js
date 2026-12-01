@@ -44,7 +44,7 @@ if (isSupabaseConfigured && typeof window !== "undefined" && window.supabase) {
 export const supabase = client;
 
 /**
- * Configure Supabase credentials at runtime from Admin panel
+ * Configure Supabase credentials at runtime
  */
 export const configureSupabase = (url, anonKey) => {
   if (!url || !anonKey) {

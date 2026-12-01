@@ -300,7 +300,6 @@
     constructor() {
       this.storageKeyProducts = "cc_b2b_products_v1";
       this.storageKeyCategories = "cc_b2b_categories_v1";
-      this.storageKeyAdmin = "cc_b2b_admin_session";
       this.listeners = [];
       this.init();
     }
@@ -378,68 +377,6 @@
       return this.getActiveProducts()
         .filter(p => p.id !== productId && p.category_id === categoryId)
         .slice(0, limit);
-    }
-
-    addProduct(data) {
-      const id = "prod-" + Date.now();
-      const slug = data.slug || data.product_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      const newProd = Object.assign({}, data, {
-        id: id,
-        slug: slug,
-        is_active: data.is_active !== undefined ? data.is_active : true,
-        created_at: new Date().toISOString()
-      });
-      this.products.unshift(newProd);
-      this.save();
-      return newProd;
-    }
-
-    updateProduct(id, updates) {
-      const idx = this.products.findIndex(p => p.id === id);
-      if (idx !== -1) {
-        this.products[idx] = Object.assign({}, this.products[idx], updates, {
-          updated_at: new Date().toISOString()
-        });
-        this.save();
-        return this.products[idx];
-      }
-      return null;
-    }
-
-    deleteProduct(id) {
-      this.products = this.products.filter(p => p.id !== id);
-      this.save();
-    }
-
-    resetToDefault() {
-      this.products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
-      this.categories = JSON.parse(JSON.stringify(INITIAL_CATEGORIES));
-      this.save();
-    }
-
-    isAdminLoggedIn() {
-      try {
-        return localStorage.getItem(this.storageKeyAdmin) === "true";
-      } catch (e) {
-        return false;
-      }
-    }
-
-    adminLogin(email, password) {
-      if ((email === "admin@crosscountry.com" || email === "admin@dotjeansco.com") && password === "CrossCountry@2026") {
-        try {
-          localStorage.setItem(this.storageKeyAdmin, "true");
-        } catch (e) {}
-        return { success: true };
-      }
-      return { success: false, message: "Invalid email or password." };
-    }
-
-    adminLogout() {
-      try {
-        localStorage.removeItem(this.storageKeyAdmin);
-      } catch (e) {}
-      this.notify();
     }
 
     createWhatsAppLink(options) {
@@ -537,13 +474,6 @@
         this.routeParams = {};
       } else if (parts[0] === 'privacy') {
         this.currentRoute = 'privacy';
-        this.routeParams = {};
-      } else if (parts[0] === 'admin') {
-        if (parts[1] === 'login') {
-          this.currentRoute = 'admin-login';
-        } else {
-          this.currentRoute = store.isAdminLoggedIn() ? 'admin' : 'admin-login';
-        }
         this.routeParams = {};
       } else {
         this.currentRoute = 'home';
@@ -657,8 +587,6 @@
         case 'wholesale': pageHtml = this.renderWholesalePage(); break;
         case 'contact': pageHtml = this.renderContactPage(); break;
         case 'privacy': pageHtml = this.renderPrivacyPage(); break;
-        case 'admin': pageHtml = this.renderAdminDashboard(); break;
-        case 'admin-login': pageHtml = this.renderAdminLogin(); break;
         default: pageHtml = this.renderHomePage();
       }
 
@@ -676,7 +604,6 @@
         if (e.key === 'Escape') {
           this.toggleSearch(false);
           this.closeLightbox();
-          this.closeAdminModal();
         }
       };
     }
@@ -692,8 +619,6 @@
               <span>Wholesale Desk: <a href="https://wa.me/918590853704" target="_blank">+91 85908 53704</a></span>
               <span style="opacity:0.4;">|</span>
               <a href="#/wholesale">Wholesale Terms</a>
-              <span style="opacity:0.4;">|</span>
-              <a href="#/admin" style="opacity:0.75;">Admin Portal</a>
             </div>
           </div>
         </div>
@@ -779,7 +704,6 @@
               <li><a href="#/about" onclick="window.app.toggleMobileMenu(false)">About Us</a></li>
               <li><a href="#/contact" onclick="window.app.toggleMobileMenu(false)">Contact Distribution Desk</a></li>
               <li><a href="#/privacy" onclick="window.app.toggleMobileMenu(false)">Privacy &amp; Terms</a></li>
-              <li><a href="#/admin" onclick="window.app.toggleMobileMenu(false)" style="color:#777;">Admin Management Portal</a></li>
             </ul>
             <div style="margin-top:24px; padding-top:16px; border-top:1px solid #e5e5e5;">
               <a href="https://wa.me/918590853704?text=Hello%20Cross%20Country%20Team%2C%20I%20am%20enquiring%20about%20wholesale%20dealership." target="_blank" class="cc-btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:0.8rem; background:#25D366; border-color:#25D366; color:#fff;" onclick="window.app.toggleMobileMenu(false)">
@@ -830,7 +754,6 @@
                   <li><a href="#/wholesale">Pan-India Cargo Dispatch</a></li>
                   <li><a href="#/wholesale">Retail Dealership Inquiry</a></li>
                   <li><a href="#/privacy">Privacy &amp; Trade Terms</a></li>
-                  <li><a href="#/admin">Admin Login</a></li>
                 </ul>
               </div>
 
@@ -1762,383 +1685,6 @@
           </div>
         </div>
       `;
-    }
-
-    renderAdminLogin() {
-      return `
-        <div class="cc-container" style="padding:100px 0; max-width:440px;">
-          <div style="background:#fff; border:1px solid #e5e5e5; border-radius:4px; padding:36px; box-shadow:var(--shadow-card);">
-            <div style="text-align:center; margin-bottom:28px;">
-              <span class="cc-section-overline">PROTECTED ACCESS</span>
-              <h2 style="font-family:var(--font-heading); font-size:1.6rem; text-transform:uppercase;">Admin Portal</h2>
-              <p style="color:#777; font-size:0.85rem; margin-top:4px;">Sign in to manage products, categories, and inventory</p>
-            </div>
-
-            <form onsubmit="window.app.handleAdminLogin(event)">
-              <div style="margin-bottom:16px;">
-                <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:6px;">Admin Email</label>
-                <input type="email" id="adminEmail" required value="admin@crosscountry.com" style="width:100%; padding:12px; border:1px solid #ccc; font-size:0.9rem; border-radius:2px; font-family:inherit;">
-              </div>
-
-              <div style="margin-bottom:24px;">
-                <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:6px;">Password</label>
-                <input type="password" id="adminPass" required value="CrossCountry@2026" style="width:100%; padding:12px; border:1px solid #ccc; font-size:0.9rem; border-radius:2px; font-family:inherit;">
-              </div>
-
-              <button type="submit" class="cc-btn-primary" style="width:100%; justify-content:center;">
-                <span>SIGN IN TO DASHBOARD</span>
-                <span>&rarr;</span>
-              </button>
-            </form>
-
-            <div style="margin-top:20px; font-size:0.75rem; color:#888; text-align:center;">
-              Default Credentials: <strong>admin@crosscountry.com</strong> / <strong>CrossCountry@2026</strong>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    handleAdminLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('adminEmail') && document.getElementById('adminEmail').value;
-      const pass = document.getElementById('adminPass') && document.getElementById('adminPass').value;
-      const res = store.adminLogin(email, pass);
-      if (res.success) {
-        this.showToast('Admin authenticated successfully.');
-        this.navigateTo('#/admin');
-      } else {
-        alert(res.message);
-      }
-    }
-
-    handleAdminLogout() {
-      store.adminLogout();
-      this.showToast('Logged out of Admin Portal.');
-      this.navigateTo('#/admin/login');
-    }
-
-    renderAdminDashboard() {
-      if (!store.isAdminLoggedIn()) {
-        this.navigateTo('#/admin/login');
-        return '';
-      }
-
-      const products = store.getProducts();
-      const categories = store.getCategories();
-      const activeCount = products.filter(p => p.is_active).length;
-      const outOfStockCount = products.filter(p => p.stock_status === 'Out of Stock').length;
-      const newArrivalsCount = products.filter(p => p.is_new_arrival).length;
-
-      return `
-        <div class="cc-admin-wrap">
-          <div class="cc-container">
-            <div class="cc-admin-header">
-              <div>
-                <span class="cc-section-overline">CROSS COUNTRY® PORTAL</span>
-                <h1 style="font-family:var(--font-heading); font-size:2rem; text-transform:uppercase;">
-                  B2B Management Dashboard
-                </h1>
-              </div>
-              <div style="display:flex; gap:12px;">
-                <button onclick="window.app.openAddProductModal()" class="cc-btn-primary">
-                  <span>+ ADD NEW PRODUCT</span>
-                </button>
-                <button onclick="window.app.handleAdminLogout()" class="cc-btn-secondary">
-                  <span>LOGOUT</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="cc-admin-stats-grid">
-              <div class="cc-admin-stat-card">
-                <span class="cc-admin-stat-val">${products.length}</span>
-                <span class="cc-admin-stat-title">Total Products</span>
-              </div>
-              <div class="cc-admin-stat-card">
-                <span class="cc-admin-stat-val">${categories.length}</span>
-                <span class="cc-admin-stat-title">Total Categories</span>
-              </div>
-              <div class="cc-admin-stat-card">
-                <span class="cc-admin-stat-val" style="color:#2e7d32;">${activeCount}</span>
-                <span class="cc-admin-stat-title">Active Products</span>
-              </div>
-              <div class="cc-admin-stat-card">
-                <span class="cc-admin-stat-val" style="color:#c62828;">${outOfStockCount}</span>
-                <span class="cc-admin-stat-title">Out of Stock</span>
-              </div>
-              <div class="cc-admin-stat-card">
-                <span class="cc-admin-stat-val" style="color:#1565c0;">${newArrivalsCount}</span>
-                <span class="cc-admin-stat-title">New Arrivals</span>
-              </div>
-            </div>
-
-            <div style="background:#fff; border:1px solid #e5e5e5; border-radius:4px; padding:18px 24px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <strong>Backend Sync Status:</strong>
-                <span style="color:#2e7d32; font-weight:700; margin-left:8px;">● Reactive Store Active (LocalStorage + Supabase Schema Ready)</span>
-                <div style="font-size:0.75rem; color:#777; margin-top:4px;">
-                  All product edits, image links, stock toggles, and new arrivals persist automatically.
-                </div>
-              </div>
-              <button onclick="window.app.resetStoreToDefault()" class="cc-btn-secondary" style="font-size:0.72rem; padding:8px 14px;">
-                RESET DEMO DATA
-              </button>
-            </div>
-
-            <div class="cc-admin-panel">
-              <div style="padding:20px 24px; border-bottom:1px solid #e5e5e5; display:flex; justify-content:space-between; align-items:center;">
-                <h3 style="font-family:var(--font-heading); font-size:1.1rem; text-transform:uppercase;">
-                  Wholesale Product Inventory (${products.length})
-                </h3>
-              </div>
-
-              <div style="overflow-x:auto;">
-                <table class="cc-admin-table">
-                  <thead>
-                    <tr>
-                      <th>Image</th>
-                      <th>Product &amp; Code</th>
-                      <th>Category</th>
-                      <th>Fabric &amp; Fit</th>
-                      <th>MOQ</th>
-                      <th>Status</th>
-                      <th>Badges</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${products.map(p => `
-                      <tr>
-                        <td>
-                          <img src="${(p.images && p.images[0]) || 'assets/images/category-jeans.jpg'}" alt="${p.product_name}" class="cc-admin-img-thumb" onerror="this.onerror=null; this.src='assets/images/category-jeans.jpg';">
-                        </td>
-                        <td>
-                          <div style="font-weight:700; color:#171717;">${p.product_name}</div>
-                          <div style="font-size:0.75rem; color:#777;">Code: <strong>${p.product_code}</strong></div>
-                        </td>
-                        <td>${p.category_name || p.category_slug}</td>
-                        <td>
-                          <div style="font-size:0.78rem;">${p.fabric}</div>
-                          <div style="font-size:0.72rem; color:#777;">${p.fit_type}</div>
-                        </td>
-                        <td><strong>${p.moq}</strong></td>
-                        <td>
-                          <button onclick="window.app.toggleProductActive('${p.id}')" style="padding:4px 8px; font-size:0.7rem; font-weight:700; border-radius:2px; ${p.is_active ? 'background:#e8f5e9; color:#2e7d32;' : 'background:#ffebee; color:#c62828;'}">
-                            ${p.is_active ? 'PUBLISHED' : 'UNPUBLISHED'}
-                          </button>
-                        </td>
-                        <td>
-                          <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                            ${p.is_new_arrival ? '<span style="font-size:0.65rem; background:#111; color:#fff; padding:2px 5px; border-radius:2px;">NEW</span>' : ''}
-                            ${p.is_best_seller ? '<span style="font-size:0.65rem; background:#b39257; color:#fff; padding:2px 5px; border-radius:2px;">BEST</span>' : ''}
-                          </div>
-                        </td>
-                        <td>
-                          <div style="display:flex; gap:8px;">
-                            <button onclick="window.app.openEditProductModal('${p.id}')" style="font-size:0.75rem; font-weight:700; color:#171717; text-decoration:underline;">Edit</button>
-                            <button onclick="window.app.deleteProduct('${p.id}')" style="font-size:0.75rem; font-weight:700; color:#c62828; text-decoration:underline;">Delete</button>
-                          </div>
-                        </td>
-                      </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Add/Edit Product Modal -->
-        <div id="ccAdminProductModal" class="cc-modal-backdrop" style="display:none;" onclick="if(event.target === this) window.app.closeAdminModal()">
-          <div class="cc-modal-card" style="max-width:700px;">
-            <button class="cc-modal-close-btn" onclick="window.app.closeAdminModal()">&times;</button>
-            <h2 id="ccAdminModalTitle" style="font-family:var(--font-heading); font-size:1.4rem; text-transform:uppercase; margin-bottom:20px;">Add Product</h2>
-
-            <form id="ccAdminProductForm" onsubmit="window.app.handleSaveProduct(event)">
-              <input type="hidden" id="adminProdId" value="">
-
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-                <div>
-                  <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Product Name *</label>
-                  <input type="text" id="adminProdName" required placeholder="e.g. Wide Leg Vintage Denim" style="width:100%; padding:10px; border:1px solid #ccc; font-size:0.85rem; border-radius:2px;">
-                </div>
-                <div>
-                  <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Product Code *</label>
-                  <input type="text" id="adminProdCode" required placeholder="e.g. WIDE" style="width:100%; padding:10px; border:1px solid #ccc; font-size:0.85rem; border-radius:2px;">
-                </div>
-              </div>
-
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-                <div>
-                  <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Category *</label>
-                  <select id="adminProdCategory" style="width:100%; padding:10px; border:1px solid #ccc; font-size:0.85rem; border-radius:2px; background:#fff;">
-                    ${categories.map(c => `<option value="${c.id}" data-slug="${c.slug}">${c.category_name}</option>`).join('')}
-                  </select>
-                </div>
-                <div>
-                  <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">MOQ Pack *</label>
-                  <input type="text" id="adminProdMoq" required value="1 Set (6 Pcs)" style="width:100%; padding:10px; border:1px solid #ccc; font-size:0.85rem; border-radius:2px;">
-                </div>
-              </div>
-
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-                <div>
-                  <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Fabric Details *</label>
-                  <input type="text" id="adminProdFabric" required placeholder="e.g. 12.5oz Rigid Cotton Denim" style="width:100%; padding:10px; border:1px solid #ccc; font-size:0.85rem; border-radius:2px;">
-                </div>
-                <div>
-                  <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Fit Type *</label>
-                  <input type="text" id="adminProdFit" required placeholder="e.g. Wide Leg Relaxed Fit" style="width:100%; padding:10px; border:1px solid #ccc; font-size:0.85rem; border-radius:2px;">
-                </div>
-              </div>
-
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
-                <div>
-                  <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Available Sizes (Comma separated)</label>
-                  <input type="text" id="adminProdSizes" required value="28, 30, 32, 34" style="width:100%; padding:10px; border:1px solid #ccc; font-size:0.85rem; border-radius:2px;">
-                </div>
-                <div>
-                  <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Stock Status</label>
-                  <select id="adminProdStock" style="width:100%; padding:10px; border:1px solid #ccc; font-size:0.85rem; border-radius:2px; background:#fff;">
-                    <option value="In Stock">In Stock</option>
-                    <option value="Low Stock">Low Stock</option>
-                    <option value="Pre-Order">Pre-Order</option>
-                    <option value="Out of Stock">Out of Stock</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style="margin-bottom:16px;">
-                <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Description</label>
-                <textarea id="adminProdDesc" rows="3" style="width:100%; padding:10px; border:1px solid #ccc; font-size:0.85rem; border-radius:2px; font-family:inherit;"></textarea>
-              </div>
-
-              <div style="display:flex; gap:24px; margin-bottom:24px;">
-                <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; cursor:pointer;">
-                  <input type="checkbox" id="adminProdNewArrival">
-                  <span>Mark as New Arrival</span>
-                </label>
-                <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; cursor:pointer;">
-                  <input type="checkbox" id="adminProdBestSeller">
-                  <span>Mark as Best Seller</span>
-                </label>
-                <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; cursor:pointer;">
-                  <input type="checkbox" id="adminProdActive" checked>
-                  <span>Active / Published</span>
-                </label>
-              </div>
-
-              <div style="display:flex; justify-content:flex-end; gap:12px;">
-                <button type="button" onclick="window.app.closeAdminModal()" class="cc-btn-secondary">Cancel</button>
-                <button type="submit" class="cc-btn-primary">Save Product</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      `;
-    }
-
-    openAddProductModal() {
-      const modal = document.getElementById('ccAdminProductModal');
-      const title = document.getElementById('ccAdminModalTitle');
-      const form = document.getElementById('ccAdminProductForm');
-      if (!modal) return;
-
-      if (title) title.textContent = 'Add New Product';
-      if (form) form.reset();
-      document.getElementById('adminProdId').value = '';
-      modal.style.display = 'flex';
-    }
-
-    openEditProductModal(id) {
-      const modal = document.getElementById('ccAdminProductModal');
-      const title = document.getElementById('ccAdminModalTitle');
-      const p = store.getProducts().find(item => item.id === id);
-      if (!modal || !p) return;
-
-      if (title) title.textContent = 'Edit Product: ' + p.product_name;
-      document.getElementById('adminProdId').value = p.id;
-      document.getElementById('adminProdName').value = p.product_name;
-      document.getElementById('adminProdCode').value = p.product_code;
-      document.getElementById('adminProdCategory').value = p.category_id;
-      document.getElementById('adminProdMoq').value = p.moq;
-      document.getElementById('adminProdFabric').value = p.fabric;
-      document.getElementById('adminProdFit').value = p.fit_type;
-      document.getElementById('adminProdSizes').value = Array.isArray(p.sizes) ? p.sizes.join(', ') : p.sizes;
-      document.getElementById('adminProdStock').value = p.stock_status || 'In Stock';
-      document.getElementById('adminProdDesc').value = p.description || '';
-      document.getElementById('adminProdNewArrival').checked = Boolean(p.is_new_arrival);
-      document.getElementById('adminProdBestSeller').checked = Boolean(p.is_best_seller);
-      document.getElementById('adminProdActive').checked = Boolean(p.is_active);
-
-      modal.style.display = 'flex';
-    }
-
-    closeAdminModal() {
-      const modal = document.getElementById('ccAdminProductModal');
-      if (modal) modal.style.display = 'none';
-    }
-
-    handleSaveProduct(e) {
-      e.preventDefault();
-      const id = document.getElementById('adminProdId').value;
-      const catSelect = document.getElementById('adminProdCategory');
-      const selectedOption = catSelect.options[catSelect.selectedIndex];
-
-      const data = {
-        product_name: document.getElementById('adminProdName').value.trim(),
-        product_code: document.getElementById('adminProdCode').value.trim().toUpperCase(),
-        category_id: catSelect.value,
-        category_name: selectedOption.textContent,
-        category_slug: selectedOption.getAttribute('data-slug') || 'jeans',
-        moq: document.getElementById('adminProdMoq').value.trim(),
-        fabric: document.getElementById('adminProdFabric').value.trim(),
-        fit_type: document.getElementById('adminProdFit').value.trim(),
-        sizes: document.getElementById('adminProdSizes').value.split(',').map(s => s.trim()).filter(Boolean),
-        stock_status: document.getElementById('adminProdStock').value,
-        description: document.getElementById('adminProdDesc').value.trim(),
-        is_new_arrival: document.getElementById('adminProdNewArrival').checked,
-        is_best_seller: document.getElementById('adminProdBestSeller').checked,
-        is_active: document.getElementById('adminProdActive').checked,
-        colours: [
-          { name: 'Classic Black', hex: '#111111' },
-          { name: 'Standard Wash', hex: '#4a6984' }
-        ]
-      };
-
-      if (id) {
-        store.updateProduct(id, data);
-        this.showToast('Product updated successfully.');
-      } else {
-        store.addProduct(data);
-        this.showToast('Product created successfully.');
-      }
-
-      this.closeAdminModal();
-      this.render();
-    }
-
-    toggleProductActive(id) {
-      const p = store.getProducts().find(item => item.id === id);
-      if (p) {
-        store.updateProduct(id, { is_active: !p.is_active });
-        this.showToast('Product ' + (p.is_active ? 'unpublished' : 'published') + '.');
-      }
-    }
-
-    deleteProduct(id) {
-      if (confirm('Are you sure you want to delete this product from the wholesale catalogue?')) {
-        store.deleteProduct(id);
-        this.showToast('Product deleted.');
-      }
-    }
-
-    resetStoreToDefault() {
-      if (confirm('Reset catalogue data to original factory defaults?')) {
-        store.resetToDefault();
-        this.showToast('Catalogue reset to defaults.');
-      }
     }
   }
 

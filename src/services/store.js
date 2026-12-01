@@ -293,7 +293,6 @@ class B2BStore {
   constructor() {
     this.storageKeyProducts = "cc_b2b_products_v1";
     this.storageKeyCategories = "cc_b2b_categories_v1";
-    this.storageKeyAdmin = "cc_b2b_admin_session";
     this.listeners = [];
     this.init();
   }
@@ -372,100 +371,6 @@ class B2BStore {
     return this.getActiveProducts()
       .filter(p => p.id !== productId && p.category_id === categoryId)
       .slice(0, limit);
-  }
-
-  // Admin Mutations
-  addProduct(productData) {
-    const id = "prod-" + Date.now();
-    const slug = productData.slug || productData.product_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const newProduct = {
-      ...productData,
-      id,
-      slug,
-      is_active: productData.is_active !== undefined ? productData.is_active : true,
-      created_at: new Date().toISOString()
-    };
-    this.products.unshift(newProduct);
-    this.save();
-    return newProduct;
-  }
-
-  updateProduct(id, updates) {
-    const idx = this.products.findIndex(p => p.id === id);
-    if (idx !== -1) {
-      this.products[idx] = {
-        ...this.products[idx],
-        ...updates,
-        updated_at: new Date().toISOString()
-      };
-      this.save();
-      return this.products[idx];
-    }
-    return null;
-  }
-
-  deleteProduct(id) {
-    this.products = this.products.filter(p => p.id !== id);
-    this.save();
-  }
-
-  addCategory(categoryData) {
-    const id = "cat-" + Date.now();
-    const slug = categoryData.slug || categoryData.category_name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const newCategory = {
-      ...categoryData,
-      id,
-      slug,
-      is_active: true,
-      display_order: this.categories.length + 1
-    };
-    this.categories.push(newCategory);
-    this.save();
-    return newCategory;
-  }
-
-  updateCategory(id, updates) {
-    const idx = this.categories.findIndex(c => c.id === id);
-    if (idx !== -1) {
-      this.categories[idx] = { ...this.categories[idx], ...updates };
-      this.save();
-      return this.categories[idx];
-    }
-    return null;
-  }
-
-  deleteCategory(id) {
-    this.categories = this.categories.filter(c => c.id !== id);
-    this.save();
-  }
-
-  resetToDefault() {
-    this.products = [...INITIAL_PRODUCTS];
-    this.categories = [...INITIAL_CATEGORIES];
-    this.save();
-  }
-
-  // Admin Auth Helpers
-  isAdminLoggedIn() {
-    try {
-      return localStorage.getItem(this.storageKeyAdmin) === "true";
-    } catch {
-      return false;
-    }
-  }
-
-  adminLogin(email, password) {
-    // Validates against configured admin or default credentials
-    if ((email === "admin@crosscountry.com" || email === "admin@dotjeansco.com") && password === "CrossCountry@2026") {
-      localStorage.setItem(this.storageKeyAdmin, "true");
-      return { success: true };
-    }
-    return { success: false, message: "Invalid email or password." };
-  }
-
-  adminLogout() {
-    localStorage.removeItem(this.storageKeyAdmin);
-    this.notify();
   }
 
   // Dynamic WhatsApp Message Formatter

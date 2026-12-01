@@ -61,11 +61,3 @@ export interface WholesaleEnquiry {
   fit: string;
   productUrl: string;
 }
-
-export interface AdminStats {
-  totalProducts: number;
-  totalCategories: number;
-  activeProducts: number;
-  outOfStockProducts: number;
-  newArrivals: number;
-}
