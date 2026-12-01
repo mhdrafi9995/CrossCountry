@@ -611,17 +611,20 @@ class CrossCountryApp {
           </div>
 
           <div class="cc-category-grid">
-            ${categories.map(cat => `
-              <a href="#/category/${cat.slug}" class="cc-category-card">
+            ${categories.map(cat => {
+              const isDisabled = cat.slug === 'cotton-pants';
+              return `
+              <a href="${isDisabled ? 'javascript:void(0)' : `#/category/${cat.slug}`}" ${isDisabled ? 'onclick="event.preventDefault();" style="cursor:default;" aria-disabled="true"' : ''} class="cc-category-card">
                 <div class="cc-category-media">
                   <img src="${cat.category_image}" alt="${cat.category_name}" onerror="this.onerror=null; this.src='assets/images/category-jeans.jpg';">
                 </div>
                 <div class="cc-category-info">
                   <h3 class="cc-category-name">${cat.category_name}</h3>
-                  <span class="cc-category-cta">Explore &rarr;</span>
+                  <span class="cc-category-cta">${isDisabled ? 'Coming Soon' : 'Explore &rarr;'}</span>
                 </div>
               </a>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         </div>
       </section>
