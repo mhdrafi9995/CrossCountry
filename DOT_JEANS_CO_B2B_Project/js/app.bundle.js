@@ -31,10 +31,10 @@
       display_order: 2
     },
     {
-      id: "cat-linen",
-      category_name: "Linen Pants",
-      slug: "linen-pants",
-      description: "Luxury European linen Old Money tailored trousers & breathable weaves.",
+      id: "cat-old-money",
+      category_name: "Old Money",
+      slug: "old-money",
+      description: "Tailored Old Money aesthetic trousers in structured linen-cotton weaves.",
       category_image: "assets/images/old-money-card.jpg",
       is_active: true,
       display_order: 3
@@ -58,11 +58,11 @@
       display_order: 5
     },
     {
-      id: "cat-track",
-      category_name: "Track Pants",
-      slug: "track-pants",
-      description: "Heavy interlock knit streetwear joggers and athletic tracks.",
-      category_image: "assets/images/category-tracks.jpg",
+      id: "cat-linen",
+      category_name: "Linen Pant",
+      slug: "linen-pants",
+      description: "Breathable European linen drawstring and relaxed trousers for everyday comfort.",
+      category_image: "assets/images/category-linen-drawstring.jpg",
       is_active: true,
       display_order: 6
     }
@@ -108,9 +108,9 @@
       product_name: "CROSS COUNTRY Old Money Tailored Trouser",
       slug: "old-money-tailored-trouser",
       product_code: "OLD",
-      category_id: "cat-linen",
-      category_slug: "linen-pants",
-      category_name: "Linen Pants",
+      category_id: "cat-old-money",
+      category_slug: "old-money",
+      category_name: "Old Money",
       description: "Premium aesthetic tailored Old Money trousers crafted from structured 240 GSM linen-cotton blend. Features pleated front, tailored waistband with side adjusters, and a clean taper.",
       fabric: "240 GSM Pure Linen / Long-Staple Cotton Blend",
       fit_type: "Old Money Tailored Fit",
@@ -240,45 +240,19 @@
       ]
     },
     {
-      id: "prod-streetwear-track",
-      product_name: "Signature Streetwear Ribbed Track Pant",
-      slug: "signature-streetwear-track-pant",
-      product_code: "TRK-08",
-      category_id: "cat-track",
-      category_slug: "track-pants",
-      category_name: "Track Pants",
-      description: "High-density cotton-polyester double knit track pants with panelled side stripes, concealed ankle zips, and tailored cuffs.",
-      fabric: "320 GSM Double-Knit Cotton Interlock (80% Cotton, 20% Poly)",
-      fit_type: "Modern Tapered Jogger",
-      sizes: ["M", "L", "XL", "XXL"],
-      colours: [
-        { name: "Pitch Black", hex: "#111111" },
-        { name: "Charcoal Melange", hex: "#3a3d40" },
-        { name: "Midnight Navy", hex: "#1a2238" }
-      ],
-      moq: "1 Set (6 Pcs)",
-      stock_status: "In Stock",
-      is_new_arrival: false,
-      is_best_seller: true,
-      is_active: true,
-      images: [
-        "assets/images/category-tracks.jpg",
-        "assets/images/category-track.jpg"
-      ]
-    },
-    {
       id: "prod-resort-linen",
       product_name: "Relaxed Resort Drawstring Linen Pant",
       slug: "relaxed-resort-drawstring-linen-pant",
       product_code: "LIN-02",
       category_id: "cat-linen",
       category_slug: "linen-pants",
-      category_name: "Linen Pants",
-      description: "Airy, breathable summer resort trousers with natural washed texture and internal drawstring waist for premium warm-weather collections.",
+      category_name: "Linen Pant",
+      description: "Airy, breathable summer resort drawstring linen trousers with natural washed texture and internal drawstring waist for premium warm-weather collections.",
       fabric: "100% Pre-Washed European Linen (210 GSM)",
       fit_type: "Relaxed Straight Cut",
       sizes: ["30", "32", "34", "36"],
       colours: [
+        { name: "Earth Brown", hex: "#5c4438" },
         { name: "Natural Flax", hex: "#e2d7c5" },
         { name: "Off-White", hex: "#faf8f4" },
         { name: "Sage Green", hex: "#8a9a86" }
@@ -286,9 +260,10 @@
       moq: "1 Set (5 Pcs)",
       stock_status: "In Stock",
       is_new_arrival: true,
-      is_best_seller: false,
+      is_best_seller: true,
       is_active: true,
       images: [
+        "assets/images/category-linen-drawstring.jpg",
         "assets/images/category-linen-pant.jpg",
         "assets/images/category-linen-pants.jpg"
       ]
@@ -298,8 +273,8 @@
   // B2B DATA STORE
   class Store {
     constructor() {
-      this.storageKeyProducts = "cc_b2b_products_v1";
-      this.storageKeyCategories = "cc_b2b_categories_v1";
+      this.storageKeyProducts = "cc_b2b_products_v2";
+      this.storageKeyCategories = "cc_b2b_categories_v2";
       this.listeners = [];
       this.init();
     }
@@ -694,10 +669,10 @@
               <li style="font-size:0.72rem; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.08em; padding-top:8px;">Collections</li>
               <li><a href="#/category/jeans" onclick="window.app.toggleMobileMenu(false)">Jeans Pants (Wide &amp; Straight)</a></li>
               <li><a href="#/category/cargo-pants" onclick="window.app.toggleMobileMenu(false)">Cargo Pants</a></li>
-              <li><a href="#/category/linen-pants" onclick="window.app.toggleMobileMenu(false)">Old Money Linen Pants</a></li>
+              <li><a href="#/category/old-money" onclick="window.app.toggleMobileMenu(false)">Old Money</a></li>
               <li><a href="#/category/cotton-pants" onclick="window.app.toggleMobileMenu(false)">Cotton Pants &amp; Chinos</a></li>
               <li><a href="#/category/shorts" onclick="window.app.toggleMobileMenu(false)">Shorts</a></li>
-              <li><a href="#/category/track-pants" onclick="window.app.toggleMobileMenu(false)">Track Pants</a></li>
+              <li><a href="#/category/linen-pants" onclick="window.app.toggleMobileMenu(false)">Linen Pant</a></li>
               <li style="font-size:0.72rem; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.08em; padding-top:8px;">Wholesale &amp; Company</li>
               <li><a href="#/wholesale" onclick="window.app.toggleMobileMenu(false)">Wholesale Information &amp; MOQ</a></li>
               <li><a href="#/about" onclick="window.app.toggleMobileMenu(false)">About Us</a></li>
@@ -737,10 +712,10 @@
                 <ul class="cc-footer-links">
                   <li><a href="#/category/jeans">Jeans Pants (Wide &amp; Straight)</a></li>
                   <li><a href="#/category/cargo-pants">Utility Cargo Pants</a></li>
-                  <li><a href="#/category/linen-pants">Old Money Linen Pants</a></li>
+                  <li><a href="#/category/old-money">Old Money Trousers</a></li>
                   <li><a href="#/category/cotton-pants">Cotton Pants &amp; Chinos</a></li>
                   <li><a href="#/category/shorts">Premium Shorts</a></li>
-                  <li><a href="#/category/track-pants">Athletic Track Pants</a></li>
+                  <li><a href="#/category/linen-pants">Linen Pant</a></li>
                 </ul>
               </div>
 

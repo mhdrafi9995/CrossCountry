@@ -330,10 +330,10 @@ class CrossCountryApp {
             <li style="font-size:0.72rem; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.08em; padding-top:8px;">Collections</li>
             <li><a href="#/category/jeans" onclick="window.app.toggleMobileMenu(false)">Jeans Pants (Wide &amp; Straight)</a></li>
             <li><a href="#/category/cargo-pants" onclick="window.app.toggleMobileMenu(false)">Cargo Pants</a></li>
-            <li><a href="#/category/linen-pants" onclick="window.app.toggleMobileMenu(false)">Old Money Linen Pants</a></li>
+            <li><a href="#/category/old-money" onclick="window.app.toggleMobileMenu(false)">Old Money</a></li>
             <li><a href="#/category/cotton-pants" onclick="window.app.toggleMobileMenu(false)">Cotton Pants &amp; Chinos</a></li>
             <li><a href="#/category/shorts" onclick="window.app.toggleMobileMenu(false)">Shorts</a></li>
-            <li><a href="#/category/track-pants" onclick="window.app.toggleMobileMenu(false)">Track Pants</a></li>
+            <li><a href="#/category/linen-pants" onclick="window.app.toggleMobileMenu(false)">Linen Pant</a></li>
             <li style="font-size:0.72rem; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.08em; padding-top:8px;">Wholesale &amp; Company</li>
             <li><a href="#/wholesale" onclick="window.app.toggleMobileMenu(false)">Wholesale Information &amp; MOQ</a></li>
             <li><a href="#/about" onclick="window.app.toggleMobileMenu(false)">About Us</a></li>
@@ -373,10 +373,10 @@ class CrossCountryApp {
               <ul class="cc-footer-links">
                 <li><a href="#/category/jeans">Jeans Pants (Wide & Straight)</a></li>
                 <li><a href="#/category/cargo-pants">Utility Cargo Pants</a></li>
-                <li><a href="#/category/linen-pants">Old Money Linen Pants</a></li>
+                <li><a href="#/category/old-money">Old Money Trousers</a></li>
                 <li><a href="#/category/cotton-pants">Cotton Pants & Chinos</a></li>
                 <li><a href="#/category/shorts">Premium Shorts</a></li>
-                <li><a href="#/category/track-pants">Athletic Track Pants</a></li>
+                <li><a href="#/category/linen-pants">Linen Pant</a></li>
               </ul>
             </div>
 
