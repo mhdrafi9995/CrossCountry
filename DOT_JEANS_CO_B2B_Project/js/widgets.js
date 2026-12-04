@@ -317,7 +317,7 @@ const Widgets = {
               <h4>Direct Contact</h4>
               <ul>
                 <li><a href="mailto:wholesale@dotjeansco.com">wholesale@dotjeansco.com</a></li>
-                <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                <li><a href="tel:+918590853704">+91 85908 53704</a></li>
               </ul>
             </div>
           </div>

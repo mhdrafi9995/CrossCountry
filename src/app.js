@@ -345,6 +345,9 @@ class CrossCountryApp {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c.969.541 1.807.828 2.806.828 3.182 0 5.768-2.587 5.768-5.767 0-3.18-2.586-5.766-5.768-5.766zm3.385 8.163c-.144.405-.837.774-1.17.825-.311.048-.71.077-2.072-.486-1.635-.678-2.686-2.348-2.768-2.457-.082-.109-.661-.88-.661-1.677 0-.797.419-1.189.569-1.352.15-.163.328-.204.437-.204.109 0 .219.001.315.006.101.005.236-.039.369.28.144.348.492 1.2.535 1.288.043.088.072.191.014.307-.058.116-.087.189-.174.29-.087.101-.183.226-.262.304-.087.086-.177.179-.076.353.101.174.45 1.054 1.34 1.848.71.633 1.309.829 1.493.916.184.087.291.073.399-.051.109-.124.465-.541.589-.726.124-.185.247-.154.415-.093.167.062 1.062.5 1.244.591.182.091.304.135.348.212.044.077.044.448-.1 1.025z"/></svg>
               <span>WhatsApp Wholesale Hotline</span>
             </a>
+            <a href="tel:+918590853704" class="cc-btn-secondary" style="width:100%; justify-content:center; padding:12px; font-size:0.8rem; margin-top:10px;" onclick="window.app.toggleMobileMenu(false)">
+              <span>Call +91 85908 53704</span>
+            </a>
           </div>
         </div>
       </header>
@@ -394,8 +397,9 @@ class CrossCountryApp {
             <div>
               <h4 class="cc-footer-col-title">Direct Contact</h4>
               <ul class="cc-footer-links">
-                <li><span>Email: <a href="mailto:wholesale@crosscountryclothing.com">wholesale@crosscountryclothing.com</a></span></li>
+                <li><span>Phone: <a href="tel:+918590853704">+91 85908 53704</a></span></li>
                 <li><span>WhatsApp: <a href="https://wa.me/918590853704" target="_blank">+91 85908 53704</a></span></li>
+                <li><span>Email: <a href="mailto:wholesale@crosscountryclothing.com">wholesale@crosscountryclothing.com</a></span></li>
                 <li><span>Hours: Mon – Sat (9:30 AM – 7:30 PM IST)</span></li>
                 <li><span>Distribution: Pan-India Logistics Support</span></li>
               </ul>
@@ -1255,6 +1259,16 @@ class CrossCountryApp {
                 <div>
                   <h4 style="font-family:var(--font-heading); font-size:0.9rem; text-transform:uppercase;">WhatsApp Wholesale Hotline</h4>
                   <p style="color:#666; font-size:0.9rem;"><a href="https://wa.me/918590853704" target="_blank" style="text-decoration:underline; font-weight:700;">+91 85908 53704</a></p>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:flex-start; gap:16px;">
+                <div style="width:40px; height:40px; background:#f5f5f5; border:1px solid #e5e5e5; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <h4 style="font-family:var(--font-heading); font-size:0.9rem; text-transform:uppercase;">Direct Phone</h4>
+                  <p style="color:#666; font-size:0.9rem;"><a href="tel:+918590853704" style="text-decoration:underline; font-weight:700;">+91 85908 53704</a></p>
                 </div>
               </div>
 

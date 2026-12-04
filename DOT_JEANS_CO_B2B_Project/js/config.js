@@ -20,7 +20,7 @@ const AppConfig = {
   brandName: "Cross Country",
   subBrand: "DOT JEANS COMPANY",
   website: "www.dotjeansco.com",
-  whatsappNumber: "919876543210", // Update with official WhatsApp B2B number
+  whatsappNumber: "918590853704", // Official WhatsApp B2B number
   currency: "INR",
   currencySymbol: "₹",
   defaultFit: "Old Money",

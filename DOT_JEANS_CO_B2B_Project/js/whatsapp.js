@@ -7,7 +7,7 @@
 
 const WhatsAppModule = {
   getNumber() {
-    return window.AppConfig?.whatsappNumber || "919876543210";
+    return window.AppConfig?.whatsappNumber || "918590853704";
   },
 
   getBrand() {
