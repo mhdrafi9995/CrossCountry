@@ -470,6 +470,12 @@ img {
   border-color: var(--cc-charcoal);
 }
 
+.cc-category-card[aria-disabled="true"]:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--cc-border-grey);
+}
+
 .cc-category-media {
   position: relative;
   aspect-ratio: 4/5;

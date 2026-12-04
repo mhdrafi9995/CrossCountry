@@ -945,7 +945,7 @@
 
             <div class="cc-category-grid">
               ${categories.map(cat => {
-                const isDisabled = cat.slug === 'cotton-pants';
+                const isDisabled = cat.slug === 'cotton-pants' || cat.slug === 'cargo-pants';
                 return `
                 <a href="${isDisabled ? 'javascript:void(0)' : '#/category/' + cat.slug}" ${isDisabled ? 'onclick="event.preventDefault();" style="cursor:default;" aria-disabled="true"' : ''} class="cc-category-card">
                   <div class="cc-category-media">
